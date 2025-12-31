@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ของขวัญเล็ก ๆ 🤍</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:#eaf4ff;
+height:100vh;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#222;
+}
+.container{text-align:center;max-width:400px;padding:20px}
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#000;
+color:#fff;
+font-size:16px;
+}
+.message{display:none;line-height:1.8}
+.photo{
+width:220px;
+border-radius:16px;
+margin:20px auto;
+opacity:0;
+transform:translateY(40px);
+animation:up 1.5s forwards;
+}
+@keyframes up{to{opacity:1;transform:translateY(0)}}
+.heart{
+position:fixed;
+bottom:-20px;
+animation:float 6s linear infinite;
+opacity:.6;
+}
+@keyframes float{
+0%{transform:translateY(0);opacity:0}
+100%{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div id="start">
+<h3>ของขวัญเล็ก ๆ<br>สำหรับคนพิเศษ 🤍</h3>
+<button onclick="openGift()">เปิดของขวัญ 🎁</button>
+</div>
+
+<div id="gift" class="message">
+<img src="love.jpg" class="photo">
+ขอบคุณที่อยู่ข้าง ๆ กันเสมอ  
+ข้ามปีนี้และทุกปีต่อจากนี้  
+ขอให้เราได้อยู่ด้วยกันแบบนี้นะ 🤍
+</div>
+</div>
+
+<script>
+function openGift(){
+document.getElementById("start").style.display="none";
+document.getElementById("gift").style.display="block";
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="🤍";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(16+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},400);
+}
+</script>
+</body>
+</html>
